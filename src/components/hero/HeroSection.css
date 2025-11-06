@@ -1,0 +1,191 @@
+/* === Hero Section with Smooth Infinite Background Animation === */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  padding: 80px 8%;
+  color: #222;
+  overflow: hidden;
+
+  /* Animated background pattern */
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAIAAACRXR/mAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAABnSURBVHja7M5RDYAwDEXRDgmvEocnlrQS2SwUFST9uEfBGWs9c97nbGtDcquqiKhOImLs/UpuzVzWEi1atGjRokWLFi1atGjRokWLFi1atGjRokWLFi1af7Ukz8xWp8z8AAAA//8DAJ4LoEAAlL1nAAAAAElFTkSuQmCC");
+  background-repeat: repeat;
+  background-size: 50px 50px;
+  animation: hero-bg-scroll 4s linear infinite; /* smooth diagonal motion */
+  z-index: 0; /* 🟢 ensures background stays behind everything */
+}
+
+@keyframes hero-bg-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100px 100px;
+  }
+}
+* ✅ Overlay is now behind content */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.88);
+  z-index: 1; /* overlay above background */
+  pointer-events: none;
+}
+
+/* 🟢 Make sure content is above overlay */
+.hero-content,
+.hero-image {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.hero h2 {
+  font-size: 1.2rem;
+  color: #444;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.hero p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  font-size: 1rem;
+}
+
+/* === Button === */
+.hero button {
+  background-color: #0056d2;
+  color: #fff;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background-color: #003c9e;
+}
+
+/* === Stats Section === */
+.hero-stats {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+  font-size: 1rem;
+  color: #333;
+    margin-top: 1.2rem;
+}
+.stats h2 {
+  font-weight: 800;
+  font-size: 2.5rem;
+  color: black;
+  margin: 0;
+}
+
+.stats p {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0;
+   margin-bottom: 1.2rem;
+}
+
+/* Divider line */
+.divider {
+  width: 2px;
+  height: 60px;
+  background-color: black;
+  opacity: 0.8;
+  margin-right: 1rem;
+    margin-left: 1rem;
+}
+/* === Star Ratings === */
+.star-ratings {
+  margin-top: 10px;
+  /* color: #f5b400; */
+  font-size: 1.2rem;
+}
+
+/* === Hero Image === */
+.hero-image {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* === Responsive Design === */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    padding: 60px 10%;
+    justify-self: center;
+    margin-top: 4rem;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    padding: 1rem;
+  }
+
+  .hero h2 {
+    font-size: 1rem;
+  }
+  .stats{
+    margin-top: 2.5rem;
+    /* justify-content: center;
+    align-items: center; */
+    flex-direction: column;
+  }
+  .stats h2 {
+  font-weight: 800;
+  font-size: 3rem;
+  color: black;
+  margin: 0;
+}
+
+.stats p {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0;
+  padding: 1rem;
+   margin-bottom: 1.2rem;
+}
+
+  .hero-image {
+    margin-top: 30px;
+  }
+}

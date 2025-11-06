@@ -1,0 +1,122 @@
+:root {
+  --blue-100: #e9f2ff;
+  --blue-200: #cfe6ff;
+  --blue-400: #5b9df0;
+  --blue-500: #2d78e6;
+  --blue-600: #195fc2;
+  --white: #ffffff;
+  --muted-blue: #6b8fcf;
+  --text-blue: #153e75;
+}
+
+/* Footer base */
+.footer {
+  /* background: linear-gradient(180deg, var(--text-blue), var(--blue-500)); */
+   background: white;
+  color: var(--text-blue);
+  padding: 60px 6% 24px;
+  font-size: 0.95rem;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 36px;
+  margin-bottom: 30px;
+}
+
+/* Column titles */
+.footer-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.footer-sub {
+  font-size: 0.9rem;
+  color:  var(--text-blue);
+  margin-bottom: 12px;
+}
+
+.footer-heading {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color:  var(--text-blue);
+}
+
+/* Paragraphs */
+.footer-col p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-blue);
+  margin: 4px 0;
+  line-height: 1.4;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: var(--text-blue);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: black;
+}
+
+/* Social icons */
+.footer-socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.footer-socials a {
+  color: var(--text-blue);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 6px;
+  display: inline-flex;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.footer-socials a:hover {
+  background:black;
+  transform: translateY(-2px);
+}
+
+/* Bottom bar */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 18px;
+  font-size: 0.85rem;
+  color: var(--text-blue);
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  .footer {
+    padding: 40px 5% 20px;
+  }
+
+  .footer-title {
+    font-size: 1.2rem;
+  }
+
+  .footer-container {
+    gap: 28px;
+  }
+}
